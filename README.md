@@ -16,7 +16,7 @@ Launcher e widget per il desktop di Windows 11, in stile iPhone.
 ## Installazione
 
 ```powershell
-git clone https://github.com/andreabartoli/nova.git
+git clone https://github.com/leuss5/nova.git
 cd nova
 npm install
 npm start
