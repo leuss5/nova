@@ -1,0 +1,1 @@
+{"name":"nova","version":"1.0.0","description":"Nova - launcher e widget per il desktop","main":"main.js","private":true,"scripts":{"start":"electron ."},"dependencies":{"electron":"^45.6.1","koffi":"^3.4.1"}}

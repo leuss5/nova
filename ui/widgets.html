@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file:; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="widgets.css">
+</head>
+<body>
+<div id="root">
+
+  <section class="card clock">
+    <div class="time" id="hm"></div>
+    <div class="date"><div id="day"></div><div id="date"></div></div>
+  </section>
+
+  <div class="row">
+    <section class="card sq stats">
+      <div class="rings">
+        <div class="ring" id="g-cpu" style="--c:var(--blue)"><svg viewBox="0 0 66 66"><circle class="trk" cx="33" cy="33" r="25"/><circle class="val" cx="33" cy="33" r="25"/></svg><b>0%</b><i>CPU</i></div>
+        <div class="ring" id="g-gpu" style="--c:var(--purple)"><svg viewBox="0 0 66 66"><circle class="trk" cx="33" cy="33" r="25"/><circle class="val" cx="33" cy="33" r="25"/></svg><b>0%</b><i>GPU</i></div>
+        <div class="ring" id="g-ram" style="--c:var(--green)"><svg viewBox="0 0 66 66"><circle class="trk" cx="33" cy="33" r="25"/><circle class="val" cx="33" cy="33" r="25"/></svg><b>0%</b><i>RAM</i></div>
+        <div class="ring" id="g-disk" style="--c:var(--orange)"><svg viewBox="0 0 66 66"><circle class="trk" cx="33" cy="33" r="25"/><circle class="val" cx="33" cy="33" r="25"/></svg><b>0%</b><i>SSD</i></div>
+      </div>
+      <div class="net"><span>↓ <b id="down">0 KB/s</b></span><span>↑ <b id="up">0 KB/s</b></span></div>
+    </section>
+
+    <section class="card sq media off" id="media">
+      <div class="artbg" id="artbg"></div>
+      <div class="art" id="art"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <div class="minfo"><div class="mtitle" id="mtitle">Niente in riproduzione</div><div class="martist" id="martist">Avvia musica o un video</div></div>
+      <div class="prog"><div class="pbar"><i id="mbar"></i></div><div class="ptimes"><span id="mpos"></span><span id="mdur"></span></div></div>
+      <div class="mctl">
+        <button class="tap" data-m="prev"><svg viewBox="0 0 24 24"><path d="M11 6v12L2.5 12zM21 6v12l-8.5-6z"/></svg></button>
+        <button class="tap" data-m="toggle" id="mplay"><svg viewBox="0 0 24 24" id="playico"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+        <button class="tap" data-m="next"><svg viewBox="0 0 24 24"><path d="M13 6v12l8.5-6zM3 6v12l8.5-6z"/></svg></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="row">
+    <section class="card controls">
+      <div class="cbtns">
+        <button class="cbtn tap" data-a="lock" title="Blocca PC"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+        <button class="cbtn tap" data-a="clipboard" title="Appunti (Win+V)"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg></button>
+        <button class="cbtn tap" data-a="snip" title="Cattura schermo"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></button>
+        <button class="cbtn tap" data-a="terminal" title="Terminale"><svg viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></svg></button>
+      </div>
+      <div class="vslider" id="vslider" title="Volume">
+        <div class="fill" id="vfill"></div>
+        <svg viewBox="0 0 24 24" id="vico"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+      </div>
+      <div class="clabel"><span>Volume</span><span id="vpct">–</span></div>
+    </section>
+
+    <section class="card weather" id="weather">
+      <div class="wsky" id="wsky"></div>
+      <div class="wtop">
+        <div>
+          <div class="wcity" id="wcity" title="Clic per cambiare città">Meteo <svg viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8z" fill="currentColor"/></svg></div>
+          <input class="wcityin" id="wcityin" placeholder="Scrivi una città e premi Invio" spellcheck="false">
+          <div class="wtemp" id="wtemp">--°</div>
+        </div>
+        <div class="wicon" id="wicon"></div>
+      </div>
+      <div class="wcond" id="wcond">Caricamento…</div>
+      <div class="whl" id="whl"></div>
+      <div class="whours" id="whours"></div>
+    </section>
+  </div>
+
+  <section class="card dock" id="dock"></section>
+</div>
+<script src="widgets.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 8%, rgba(92, 112, 160, .55), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 85% 30%, rgba(120, 70, 140, .18), transparent 70%),
+      linear-gradient(180deg, #2a3243 0%, #161a24 45%, #07080c 100%);
+  }
+  .planet {
+    position: absolute; left: 50%; top: 72vh;
+    width: 300vw; height: 300vw; transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 0%, #1b2130 0%, #0a0c12 6%, #030407 20%);
+    box-shadow:
+      0 -1px 0 rgba(210, 225, 255, .75),
+      0 -3px 6px rgba(170, 195, 255, .45),
+      0 -30px 90px rgba(90, 120, 210, .35),
+      0 -90px 220px rgba(70, 90, 170, .25),
+      inset 0 2px 30px rgba(140, 170, 240, .25);
+  }
+  .glow {
+    position: absolute; left: 50%; top: 66vh; width: 70vw; height: 14vh; transform: translateX(-50%);
+    background: radial-gradient(ellipse at 50% 100%, rgba(150, 180, 255, .22), transparent 70%);
+    filter: blur(10px);
+  }
+  canvas { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="glow"></div>
+<div class="planet"></div>
+<script>
+  // Poche stelle tenui, sempre nello stesso posto (generatore pseudo-casuale con seme fisso).
+  const c = document.getElementById('stars');
+  c.width = innerWidth; c.height = innerHeight;
+  const g = c.getContext('2d');
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 160; i++) {
+    const x = rnd() * c.width, y = rnd() * c.height * 0.7, r = rnd() * 1.1 + 0.2;
+    g.fillStyle = `rgba(220,230,255,${(rnd() * 0.45 + 0.08) * (1 - y / (c.height * 0.8))})`;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
+</script>
+</body>
+</html>

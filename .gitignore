@@ -1,0 +1,4 @@
+node_modules/
+# script e registro del riordino del desktop: contengono percorsi personali
+desktop/
+*.log

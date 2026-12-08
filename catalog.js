@@ -1,0 +1,60 @@
+'use strict';
+// Impostazioni di Windows e comandi rapidi che si trovano con Ctrl+Spazio.
+// kw = parole extra (anche in inglese) con cui si possono cercare.
+
+const SETTINGS = [
+  ['Wi-Fi', 'ms-settings:network-wifi', 'wifi rete internet wireless'],
+  ['Bluetooth', 'ms-settings:bluetooth', 'cuffie dispositivi'],
+  ['Rete e Internet', 'ms-settings:network', 'network ethernet'],
+  ['VPN', 'ms-settings:network-vpn', ''],
+  ['Hotspot mobile', 'ms-settings:network-mobilehotspot', 'condividi connessione'],
+  ['Schermo', 'ms-settings:display', 'display risoluzione monitor luminosità scala'],
+  ['Luce notturna', 'ms-settings:nightlight', 'night light filtro blu'],
+  ['Audio', 'ms-settings:sound', 'suono volume microfono casse sound'],
+  ['Notifiche', 'ms-settings:notifications', 'non disturbare focus'],
+  ['Alimentazione e batteria', 'ms-settings:powersleep', 'power sospensione energia batteria'],
+  ['Archiviazione', 'ms-settings:storagesense', 'storage spazio disco'],
+  ['Multitasking', 'ms-settings:multitasking', 'snap finestre desktop virtuali'],
+  ['App installate', 'ms-settings:appsfeatures', 'disinstalla programmi apps'],
+  ['App predefinite', 'ms-settings:defaultapps', 'default browser'],
+  ['App di avvio', 'ms-settings:startupapps', 'startup esecuzione automatica'],
+  ['Sfondo', 'ms-settings:personalization-background', 'wallpaper desktop'],
+  ['Colori', 'ms-settings:colors', 'tema scuro chiaro dark mode accento'],
+  ['Temi', 'ms-settings:themes', 'themes'],
+  ['Schermata di blocco', 'ms-settings:lockscreen', 'lock screen'],
+  ['Barra delle applicazioni', 'ms-settings:taskbar', 'taskbar'],
+  ['Account', 'ms-settings:yourinfo', 'utente profilo'],
+  ['Opzioni di accesso', 'ms-settings:signinoptions', 'password pin windows hello'],
+  ['Data e ora', 'ms-settings:dateandtime', 'orologio fuso orario'],
+  ['Lingua e area geografica', 'ms-settings:regionlanguage', 'language tastiera'],
+  ['Giochi', 'ms-settings:gaming-gamebar', 'game bar xbox gaming'],
+  ['Mouse', 'ms-settings:mousetouchpad', 'puntatore'],
+  ['Touchpad', 'ms-settings:devices-touchpad', ''],
+  ['Digitazione', 'ms-settings:typing', 'tastiera keyboard'],
+  ['Stampanti e scanner', 'ms-settings:printers', 'printer'],
+  ['Dispositivi', 'ms-settings:devices', 'usb'],
+  ['Windows Update', 'ms-settings:windowsupdate', 'aggiornamenti update'],
+  ['Privacy e sicurezza', 'ms-settings:privacy', 'privacy'],
+  ['Microfono (privacy)', 'ms-settings:privacy-microphone', 'mic'],
+  ['Fotocamera (privacy)', 'ms-settings:privacy-webcam', 'webcam camera'],
+  ['Informazioni sul sistema', 'ms-settings:about', 'about pc nome specifiche'],
+  ['Impostazioni', 'ms-settings:', 'settings'],
+].map(([name, uri, kw]) => ({ id: 'set:' + uri, name, uri, kw }));
+
+const COMMANDS = [
+  ['Blocca PC', 'lock', 'lock blocca schermo'],
+  ['Appunti', 'clipboard', 'clipboard cronologia copia incolla'],
+  ['Cattura schermo', 'snip', 'screenshot snip ritaglio'],
+  ['Terminale', 'terminal', 'terminal cmd powershell console'],
+  ['Esplora file', 'explorer', 'file explorer cartelle'],
+  ['Cestino', 'recycle', 'recycle bin'],
+  ['Gestione attività', 'taskmgr', 'task manager processi'],
+  ['Pannello di controllo', 'control', 'control panel'],
+  ['Download', 'downloads', 'scaricati cartella'],
+  ['Documenti', 'documents', 'cartella'],
+  ['Desktop', 'desktop', 'cartella scrivania'],
+  ['Nova: mostra o nascondi i widget', 'toggle-widgets', 'widget nova'],
+  ['Nova: aggiorna elenco app', 'reindex', 'nova reindex'],
+].map(([name, cmd, kw]) => ({ id: 'cmd:' + cmd, name, cmd, kw }));
+
+module.exports = { SETTINGS, COMMANDS };
